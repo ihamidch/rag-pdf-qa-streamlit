@@ -1,0 +1,15 @@
+Introduction to CI/CD and Docker
+
+Continuous Integration (CI) is the practice of automatically building and testing code every time a developer pushes changes to a shared repository. The goal is to catch integration issues early, before they reach production. A typical CI pipeline runs unit tests, linting, and a build step on every pull request, giving fast feedback to the developer.
+
+Continuous Deployment (CD) extends this by automatically releasing every change that passes CI into a staging or production environment, without manual intervention. Continuous Delivery is a related but slightly different concept: it ensures code is always in a deployable state, but a human still approves the final production release.
+
+Docker is a containerization platform that packages an application together with all its dependencies, libraries, and configuration into a single portable unit called a container. Unlike virtual machines, containers share the host operating system's kernel, which makes them much lighter and faster to start. A Dockerfile defines the steps to build an image: choosing a base image, copying application code, installing dependencies, and specifying the command to run when the container starts.
+
+A common CI/CD pipeline using Docker looks like this: a developer pushes code, the CI server builds a Docker image from the Dockerfile, runs automated tests inside a container based on that image, and if tests pass, pushes the image to a container registry such as Docker Hub or Amazon ECR. The CD stage then pulls that image and deploys it to a target environment, such as a Kubernetes cluster or a cloud service like AWS ECS.
+
+Kubernetes is an orchestration platform for managing containerized applications at scale. It handles scheduling containers onto machines, restarting failed containers, scaling the number of running instances up or down based on load, and routing network traffic to healthy containers. A Kubernetes Deployment defines the desired state, such as how many replicas of a container should be running, and Kubernetes continuously works to match that desired state.
+
+Infrastructure as Code (IaC) tools like Terraform let teams define cloud infrastructure, such as servers, networks, and databases, in configuration files rather than manually clicking through a cloud console. This makes infrastructure changes reviewable, versioned, and repeatable across environments.
+
+Common CI/CD tools include GitHub Actions, GitLab CI, Jenkins, and CircleCI. GitHub Actions defines pipelines as YAML files stored inside the repository itself, triggered by events like a push or a pull request, making it tightly integrated with projects already hosted on GitHub.
